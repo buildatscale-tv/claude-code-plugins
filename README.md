@@ -167,6 +167,10 @@ Create professional promotional videos using Remotion with AI voiceover and back
 - Metallic swoosh transition implementation
 - Visual design patterns and animation techniques
 
+## Related Companion Plugins
+
+- [Hermes Tweet](https://github.com/Xquik-dev/hermes-tweet) - Native Hermes Agent plugin for X/Twitter research, monitoring, drafting, follower exports, and approval-gated actions.
+
 ## Repository Structure
 
 ```
