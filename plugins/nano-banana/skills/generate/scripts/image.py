@@ -113,16 +113,12 @@ ASPECT_ALIASES = {
 SIZE_ALIASES = {
     "512": "0.5K",
     "512px": "0.5K",
-    "0.5k": "0.5K",
-    "1k": "1K",
-    "2k": "2K",
-    "4k": "4K",
 }
 
 SIZE_CHOICES = ["512", "512px", "0.5K", "1K", "2K", "4K"]
 
-# The API has used more than one spelling for the 512px tier; try them in order.
-SIZE_FALLBACKS = {"0.5K": ["0.5K", "512px", "512"]}
+# Spellings to try for the 512px tier. The API accepts "512px"; the others are fallbacks.
+SIZE_FALLBACKS = {"0.5K": ["512px", "512", "0.5K"]}
 
 ASPECT_DESCRIPTIONS = {
     "1:1": "Generate a square image (1:1 aspect ratio).",
@@ -162,9 +158,7 @@ def resolve_aspect(aspect: str) -> str:
 
 def resolve_size(size: str) -> str:
     """Normalize a --size value to the spelling the API expects."""
-    if size in SIZE_ALIASES:
-        return SIZE_ALIASES[size]
-    return SIZE_ALIASES.get(size.lower(), size)
+    return SIZE_ALIASES.get(size, size)
 
 
 def get_aspect_instruction(aspect_ratio: str) -> str:
