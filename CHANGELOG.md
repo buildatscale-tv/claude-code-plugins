@@ -2,6 +2,17 @@
 
 All notable changes to this project are documented in this file.
 
+## 1.6.0 - 2026-11-29
+
+### Nano Banana
+
+- Fixed the default model: the `-preview` model ids no longer exist, so every request failed with 404. Nano Banana 2 now uses `gemini-3.1-flash-image` and Pro uses `gemini-3-pro-image`
+- Added Nano Banana 2 Lite (`gemini-3.1-flash-lite-image`) via `--model nano-banana-2-lite` (alias `2-lite`)
+- Added full model names for `--model`: `nano-banana-2` (default), `nano-banana-2-lite`, `nano-banana-pro`, `nano-banana`. The old aliases `2`, `pro` and `flash` still work
+- Added `--thinking minimal|high` for Nano Banana 2 and 2 Lite
+- Added per-model size validation and the aspect shortcuts `ultrawide` (21:9), `banner` (4:1) and `skyscraper` (1:4)
+- API errors now print one readable line that names the model, instead of a traceback
+
 ## 1.5.3 - 2026-05-01
 
 ### Nano Banana
