@@ -113,11 +113,12 @@ The statusline script provides an enhanced status display with:
 Generate images using Google's Gemini models (Nano Banana). See the [demo video](https://youtu.be/MNqUedk79IY).
 
 **Available Models:**
-| Model | Flag | Best For | Max Resolution |
-|-------|------|----------|----------------|
-| **Flash** (Nano Banana) | `flash` | Speed, high-volume tasks | 1024px |
-| **Pro** (Nano Banana Pro) | `pro` | Professional quality, complex scenes | Up to 4K |
-| **2** (Nano Banana 2) | `2` | Fast + high-res, best all-around | Up to 4K |
+| Model | `--model` (alias) | Best For | Sizes |
+|-------|-------------------|----------|-------|
+| **Nano Banana 2** (default) | `nano-banana-2` (`2`) | Fast + high-res, 14 aspect ratios, best all-around | 512, 1K, 2K, 4K |
+| **Nano Banana 2 Lite** | `nano-banana-2-lite` (`2-lite`) | Cheapest and fastest, drafts and high volume | 1K |
+| **Nano Banana Pro** | `nano-banana-pro` (`pro`) | Professional quality, complex scenes, text rendering | 1K, 2K, 4K |
+| **Nano Banana** (legacy) | `nano-banana` (`flash`) | Legacy only | ~1024px |
 
 **Prerequisites:**
 - [uv](https://docs.astral.sh/uv/) - Python package manager (required to run the image generation script). See the [uv installation walkthrough](https://youtu.be/DRdd4V1G4-k?t=80)
@@ -132,11 +133,12 @@ uv run "${SKILL_DIR}/scripts/image.py" \
 
 **Options:**
 - `--prompt` (required): Image description
-- `--output` (required): Output file path (PNG)
-- `--aspect`: Named shortcut (`square`, `landscape`, `portrait`) or direct ratio (e.g. `4:3`, `16:9`, `21:9`)
+- `--output` (required): Output file path. The extension is replaced with the format the model returns.
+- `--aspect`: Named shortcut (`square`, `landscape`, `portrait`, `ultrawide`, `banner`, `skyscraper`) or direct ratio (e.g. `4:3`, `16:9`, `21:9`, `8:1`). `1:4`, `4:1`, `1:8` and `8:1` need Nano Banana 2 or 2 Lite.
 - `--reference`: Path to a reference image for style guidance (repeatable)
-- `--model`: `flash` (fast, 1024px), `pro` (high-quality), or `2` (default, Nano Banana 2, fast + high-res)
-- `--size`: Resolution for pro/2 models - `512` (2 only), `1K` (default), `2K`, `4K`
+- `--model`: `nano-banana-2` (default), `nano-banana-2-lite`, `nano-banana-pro`, or `nano-banana`. Aliases `2`, `2-lite`, `pro` and `flash` also work.
+- `--size`: `512` (Nano Banana 2 only), `1K` (default), `2K`, `4K` (Nano Banana 2 and Pro). Ignored by the legacy model.
+- `--thinking`: `minimal` or `high` (Nano Banana 2 and 2 Lite only)
 
 ### promo-video (Skill)
 
