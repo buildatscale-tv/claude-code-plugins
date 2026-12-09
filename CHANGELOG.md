@@ -2,6 +2,23 @@
 
 All notable changes to this project are documented in this file.
 
+## 1.7.0 - 2026-12-08
+
+### Nano Banana
+
+- Added Nano Banana 3 (`gemini-nano-banana-3`) via `--model nano-banana-3` (alias `3`). It is the new default model
+- Added Nano Banana 2.1 (`gemini-nano-banana-2.1`) via `--model nano-banana-2.1` (alias `2.1`)
+- Added layers: `scripts/layers.py` splits an image into a background and 2 to 5 element layers, then edits one layer with a new prompt, adds layers, hides, shows, moves, removes and reverts layers, makes masks from layers, and re-composites
+- Added Nano Banana 3 options: `--background transparent|opaque|auto`, `--format png|jpeg`, `--mask` (hard mask edits), `--upscale` (2K, 4K, 8K), `--svg` (layered, editable SVG), and `--size 8K`
+- `layers.py edit` and `add` take `--reference` images. The prompt now tells the model which input image is which, in place of the fixed "style, composition, or content" sentence
+- Added `--with-text` to ask for text and images together; they are saved in order to a `.md` file (Nano Banana Pro returns text, Nano Banana 3 returns images only)
+- `--upscale --size 8K` now stops before the request, with a clear message, when an input is smaller than 2K
+- Added `--edit` for images to change, `--continue` for multi-turn edits, `--search` and `--image-search` for Google Search grounding, and `--video` for YouTube or local video context
+- Added `medium` thinking for Nano Banana 3 and 2.1
+- Changed the scripts to the Gemini Interactions API, and all returned images are now saved (`-1`, `-2`, ...)
+- Changed the default aspect ratio for edits: the output keeps the input image's shape unless `--aspect` is set
+- Fixed `--size 512` for Nano Banana 2
+
 ## 1.6.0 - 2026-11-29
 
 ### Nano Banana
