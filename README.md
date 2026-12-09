@@ -110,15 +110,19 @@ The statusline script provides an enhanced status display with:
 /plugin install nano-banana@buildatscale-claude-code
 ```
 
-Generate images using Google's Gemini models (Nano Banana). See the [demo video](https://youtu.be/MNqUedk79IY).
+Generate and edit images using Google's Gemini models (Nano Banana). See the [demo video](https://youtu.be/MNqUedk79IY).
 
 **Available Models:**
 | Model | `--model` (alias) | Best For | Sizes |
 |-------|-------------------|----------|-------|
-| **Nano Banana 2** (default) | `nano-banana-2` (`2`) | Fast + high-res, 14 aspect ratios, best all-around | 512, 1K, 2K, 4K |
+| **Nano Banana 3** (default) | `nano-banana-3` (`3`) | Layers, transparency, mask edits, upscaling, layered SVG | 1K, 2K, 4K, 8K |
+| **Nano Banana 2.1** | `nano-banana-2.1` (`2.1`) | Fast generation and conversational edits | 1K, 2K, 4K |
+| **Nano Banana 2** | `nano-banana-2` (`2`) | Previous generation, 512px output | 512, 1K, 2K, 4K |
 | **Nano Banana 2 Lite** | `nano-banana-2-lite` (`2-lite`) | Cheapest and fastest, drafts and high volume | 1K |
 | **Nano Banana Pro** | `nano-banana-pro` (`pro`) | Professional quality, complex scenes, text rendering | 1K, 2K, 4K |
 | **Nano Banana** (legacy) | `nano-banana` (`flash`) | Legacy only | ~1024px |
+
+Nano Banana 3 has no free API tier. With a free-tier key, use `--model nano-banana-2`.
 
 **Prerequisites:**
 - [uv](https://docs.astral.sh/uv/) - Python package manager (required to run the image generation script). See the [uv installation walkthrough](https://youtu.be/DRdd4V1G4-k?t=80)
@@ -132,13 +136,29 @@ uv run "${SKILL_DIR}/scripts/image.py" \
 ```
 
 **Options:**
-- `--prompt` (required): Image description
+- `--prompt`: Image description, or the change to make. Required except with `--upscale`.
 - `--output` (required): Output file path. The extension is replaced with the format the model returns.
-- `--aspect`: Named shortcut (`square`, `landscape`, `portrait`, `ultrawide`, `banner`, `skyscraper`) or direct ratio (e.g. `4:3`, `16:9`, `21:9`, `8:1`). `1:4`, `4:1`, `1:8` and `8:1` need Nano Banana 2 or 2 Lite.
-- `--reference`: Path to a reference image for style guidance (repeatable)
-- `--model`: `nano-banana-2` (default), `nano-banana-2-lite`, `nano-banana-pro`, or `nano-banana`. Aliases `2`, `2-lite`, `pro` and `flash` also work.
-- `--size`: `512` (Nano Banana 2 only), `1K` (default), `2K`, `4K` (Nano Banana 2 and Pro). Ignored by the legacy model.
-- `--thinking`: `minimal` or `high` (Nano Banana 2 and 2 Lite only)
+- `--aspect`: Named shortcut (`square`, `landscape`, `portrait`, `ultrawide`, `banner`, `skyscraper`) or direct ratio (e.g. `4:3`, `16:9`, `21:9`, `8:1`). `1:4`, `4:1`, `1:8` and `8:1` need Nano Banana 3, 2.1, 2 or 2 Lite.
+- `--model`: `nano-banana-3` (default), `nano-banana-2.1`, `nano-banana-2`, `nano-banana-2-lite`, `nano-banana-pro`, or `nano-banana`. Aliases `3`, `2.1`, `2`, `2-lite`, `pro` and `flash` also work.
+- `--size`: `512` (Nano Banana 2 only), `1K` (default), `2K`, `4K`, `8K` (Nano Banana 3 only). Ignored by the legacy model.
+- `--thinking`: `minimal`, `medium` or `high` (Nano Banana 3 and 2.1); `minimal` or `high` (Nano Banana 2 and 2 Lite)
+- `--reference`: Extra input image, such as a style, logo, object or person; say in the prompt what to use it for (repeatable)
+- `--edit`: Image to change (repeatable)
+- `--continue`: Interaction ID of an earlier run, to re-prompt a change
+- `--search` / `--image-search`: Ground the image in Google Web Search or Image Search
+- `--video`: YouTube URL or local video as context (repeatable)
+- `--with-text`: Also return text (a story, captions), saved with the images to a `.md` file (Nano Banana Pro)
+- Nano Banana 3 only: `--background transparent|opaque|auto`, `--format png|jpeg`, `--mask` (hard mask edit), `--upscale` (to 2K, 4K or 8K), `--svg` (layered, editable SVG)
+
+**Layers (Nano Banana 3):** `scripts/layers.py` splits an image into a background and 2 to 5 element layers, then lets you re-prompt one layer, add a layer, hide, reorder, revert, and re-composite:
+```bash
+uv run "${SKILL_DIR}/scripts/layers.py" split --image poster.png --out poster-layers \
+  --layers "fox=the sleeping red fox" "tree=the tree and lantern" "title=the FOX HILL title"
+uv run "${SKILL_DIR}/scripts/layers.py" edit --dir poster-layers --layer fox --prompt "Make it an arctic fox"
+```
+See [layers.md](plugins/nano-banana/skills/generate/layers.md) for all layer commands.
+
+Nano Banana 3 also makes object cutouts, depth maps, surface normals and instance segmentation from a prompt. See the prompt recipes in [SKILL.md](plugins/nano-banana/skills/generate/SKILL.md).
 
 ### promo-video (Skill)
 
@@ -192,8 +212,10 @@ Create professional promotional videos using Remotion with AI voiceover and back
     │   └── skills/
     │       └── generate/
     │           ├── SKILL.md    # Skill documentation
+    │           ├── layers.md   # Layer workflow guide
     │           └── scripts/
-    │               └── image.py
+    │               ├── image.py
+    │               └── layers.py
     └── promo-video/
         ├── CLAUDE.md           # Plugin documentation
         └── skills/
