@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file.
 
+## 1.7.1 - 2026-12-15
+
+### BuildAtScale Core
+
+- Fixed `bash-guard`'s network rule blocking ordinary commands. It matched `nc` inside words such as `launch` and `rsync`, and `-d` inside flags such as `--db`, so `fly launch --db=mpg ... $NAME` was blocked. It now matches `curl`, `wget`, `nc`, `ncat` and `netcat` only as whole commands, and a data flag (`-d`, `--data*`, `--post-data`, `--post-file`) or `<` only as its own argument in the same command
+
 ## 1.7.0 - 2026-12-08
 
 ### Nano Banana

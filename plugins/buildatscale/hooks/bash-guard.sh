@@ -65,7 +65,7 @@ if echo "$cmd_lower" | grep -qE 'kill(all)?\s+(-9\s+)?-1\b|pkill\s+-9\s+'; then
 fi
 
 # 9. Network exfiltration patterns
-if echo "$cmd_lower" | grep -qE '(curl|wget|nc|netcat).*(-d|--data|<)\s*.*(\$|`|/etc/|/users/|/home/)'; then
+if echo "$cmd_lower" | grep -qE '(^|[^a-z0-9_.-])(curl|wget|nc|ncat|netcat)\s([^|;&]*\s)?(-[a-z]*d([^a-z]|$)|--(post-)?data[a-z-]*([^a-z-]|$)|--post-file|<).*(\$|`|/etc/|/users/|/home/)'; then
   echo "BLOCKED: Potential data exfiltration pattern - use ! to override" >&2
   exit 2
 fi
